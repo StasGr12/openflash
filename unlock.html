@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <script src="theme.js"></script>
+<script src="i18n.js"></script>
 <title>Unlock your bootloader – OpenFlash</title>
 <meta name="author" content="@bobaka10">
 <meta name="description" content="Step-by-step bootloader unlocking for the Google Pixel 4, Pixel 6a and Xiaomi Mi Pad 4. Check the lock status and unlock from your browser.">
@@ -18,29 +19,31 @@
 <body>
 <header><div class="bar">
 <a class="logo" href="index.html">OpenFlash</a>
+<button id="lang-toggle" class="langbtn" type="button" aria-label="Switch language">BG</button>
 <button id="theme-toggle" class="themebtn" type="button" aria-label="Switch theme"></button>
 <button id="burger" aria-expanded="false" aria-controls="nav">Menu</button>
-<nav id="nav"><a href="index.html#install">Install</a><a href="unlock.html" aria-current="page"><b>Unlock</b></a><a href="index.html#guides">Guides</a><a href="learn.html">Learn</a><a href="index.html#about">About</a><a href="index.html#credits">Credits</a></nav>
+<nav id="nav"><a href="index.html#install" data-i18n="nav.install">Install</a><a href="unlock.html" aria-current="page" data-i18n="nav.unlock.bold"><b>Unlock</b></a><a href="index.html#guides" data-i18n="nav.guides">Guides</a><a href="learn.html" data-i18n="nav.learn">Learn</a><a href="index.html#about" data-i18n="nav.about">About</a><a href="index.html#credits" data-i18n="nav.credits">Credits</a></nav>
 </div></header>
 <main id="top">
 
-<section class="hero">
+<section class="hero" data-i18n="unlock.hero">
 <h1>Unlock your bootloader.</h1>
 <p>A locked bootloader refuses to install anything the phone's maker did not sign. Unlocking it is the first step of every ROM install. Pick your device, follow the steps, and let this page check and run the unlock for you.</p>
 <p class="small"><b>Status:</b> unlocking from the browser is tested and works on the <b>Pixel 4</b>. The <b>Pixel 6a</b> uses the same command but has not been tested yet. The <b>Mi Pad 4</b> is explained step by step and its status can be checked here, but Xiaomi's own tool does the unlocking.</p>
 </section>
 
-<div class="note"><b>Read this first.</b> Unlocking <b>erases everything</b> on the device: photos, apps, accounts. Make a backup first. It may void the warranty, and a few banking or payment apps can refuse to run afterwards. You do it once per device. New to the words? See <a href="learn.html#words">Learn</a>.</div>
+<div class="note" data-i18n="unlock.note"><b>Read this first.</b> Unlocking <b>erases everything</b> on the device: photos, apps, accounts. Make a backup first. It may void the warranty, and a few banking or payment apps can refuse to run afterwards. You do it once per device. New to the words? See <a href="learn.html#words">Learn</a>.</div>
 
-<h2>1. Pick your device</h2>
+<h2 data-i18n="unlock.pick">1. Pick your device</h2>
 <div class="dtabs" role="tablist" aria-label="Device">
-<button class="dtab" role="tab" data-dev="flame">Google Pixel 4</button>
-<button class="dtab" role="tab" data-dev="bluejay">Google Pixel 6a</button>
-<button class="dtab" role="tab" data-dev="clover">Xiaomi Mi Pad 4</button>
+<button class="dtab" role="tab" data-dev="flame" data-i18n="unlock.tab.flame">Google Pixel 4</button>
+<button class="dtab" role="tab" data-dev="bluejay" data-i18n="unlock.tab.bluejay">Google Pixel 6a</button>
+<button class="dtab" role="tab" data-dev="clover" data-i18n="unlock.tab.clover">Xiaomi Mi Pad 4</button>
 </div>
 
 <!-- ============ Pixel 4 ============ -->
 <section class="devpanel" id="dev-flame" hidden>
+<div data-i18n="unlock.flame.intro">
 <h2>2. Google Pixel 4 (flame)</h2>
 <p>Google lets you unlock the Pixel with one command, and this page can send it for you. The only requirement is that the phone is not locked to a carrier.</p>
 <ol class="journey">
@@ -52,13 +55,14 @@
 <li><b>Wait.</b> <span>The phone erases itself and restarts, which can take a few minutes. It may show the bootloader screen or start Android. Both are fine. Go back to the bootloader (Power + Volume Down) and click <i>Check status</i>: it should say <i>unlocked</i>.</span></li>
 <li><b>Install a ROM.</b> <span>Continue on the <a href="index.html#install">Install</a> page.</span></li>
 </ol>
-<div class="tool" data-product="flame" data-unlock="yes">
-<h3>Check and unlock</h3>
-<label class="ack"><input type="checkbox" class="ack-box"> <span>I backed up my data and I understand that unlocking erases everything on this phone.</span></label>
-<div class="row"><button class="btn b-check">Check status</button> <button class="btn b-unlock" disabled>Unlock bootloader</button></div>
-<div class="log" aria-live="polite">Ready. Put the phone in the bootloader (Power + Volume Down) and connect it with a USB cable.</div>
 </div>
-<details><summary>Prefer the terminal? The same commands</summary>
+<div class="tool" data-product="flame" data-unlock="yes">
+<h3 data-i18n="unlock.tool.h3">Check and unlock</h3>
+<label class="ack"><input type="checkbox" class="ack-box"> <span data-i18n="unlock.tool.ack">I backed up my data and I understand that unlocking erases everything on this phone.</span></label>
+<div class="row"><button class="btn b-check" data-i18n="unlock.tool.check">Check status</button> <button class="btn b-unlock" disabled data-i18n="unlock.tool.unlockbtn">Unlock bootloader</button></div>
+<div class="log" aria-live="polite" data-i18n="unlock.tool.logready">Ready. Put the phone in the bootloader (Power + Volume Down) and connect it with a USB cable.</div>
+</div>
+<details data-i18n="unlock.flame.terminal"><summary>Prefer the terminal? The same commands</summary>
 <pre class="code">adb reboot bootloader
 fastboot flashing get_unlock_ability
 fastboot flashing unlock
@@ -68,6 +72,7 @@ fastboot getvar unlocked</pre>
 
 <!-- ============ Pixel 6a ============ -->
 <section class="devpanel" id="dev-bluejay" hidden>
+<div data-i18n="unlock.bluejay.intro">
 <h2>2. Google Pixel 6a (bluejay)</h2>
 <p>Same method as the other Pixels: one command, confirmed on the phone's screen. This page can send it for you. The phone must not be locked to a carrier. <b>Not tested on a locked Pixel 6a yet.</b></p>
 <ol class="journey">
@@ -79,13 +84,14 @@ fastboot getvar unlocked</pre>
 <li><b>Wait.</b> <span>The phone erases itself and restarts. Then return to the bootloader (Power + Volume Down) and click <i>Check status</i>: it should say <i>unlocked</i>.</span></li>
 <li><b>Install a ROM.</b> <span>Continue on the <a href="index.html#install">Install</a> page.</span></li>
 </ol>
-<div class="tool" data-product="bluejay" data-unlock="yes">
-<h3>Check and unlock</h3>
-<label class="ack"><input type="checkbox" class="ack-box"> <span>I backed up my data and I understand that unlocking erases everything on this phone.</span></label>
-<div class="row"><button class="btn b-check">Check status</button> <button class="btn b-unlock" disabled>Unlock bootloader</button></div>
-<div class="log" aria-live="polite">Ready. Put the phone in the bootloader (Power + Volume Down) and connect it with a USB cable.</div>
 </div>
-<details><summary>Prefer the terminal? The same commands</summary>
+<div class="tool" data-product="bluejay" data-unlock="yes">
+<h3 data-i18n="unlock.tool.h3">Check and unlock</h3>
+<label class="ack"><input type="checkbox" class="ack-box"> <span data-i18n="unlock.tool.ack">I backed up my data and I understand that unlocking erases everything on this phone.</span></label>
+<div class="row"><button class="btn b-check" data-i18n="unlock.tool.check">Check status</button> <button class="btn b-unlock" disabled data-i18n="unlock.tool.unlockbtn">Unlock bootloader</button></div>
+<div class="log" aria-live="polite" data-i18n="unlock.tool.logready">Ready. Put the phone in the bootloader (Power + Volume Down) and connect it with a USB cable.</div>
+</div>
+<details data-i18n="unlock.bluejay.terminal"><summary>Prefer the terminal? The same commands</summary>
 <pre class="code">adb reboot bootloader
 fastboot flashing get_unlock_ability
 fastboot flashing unlock
@@ -95,6 +101,7 @@ fastboot getvar unlocked</pre>
 
 <!-- ============ Mi Pad 4 ============ -->
 <section class="devpanel" id="dev-clover" hidden>
+<div data-i18n="unlock.clover.intro">
 <h2>2. Xiaomi Mi Pad 4 / 4 Plus (clover)</h2>
 <p>Xiaomi does not allow a one-command unlock. You need a Mi account and Xiaomi's own <b>Mi Unlock</b> tool, which asks Xiaomi's servers for permission. That is why this page cannot unlock the tablet for you, but it can check the result at the end.</p>
 <ol class="journey">
@@ -106,14 +113,15 @@ fastboot getvar unlocked</pre>
 <li><b>Unlock with the Mi Unlock tool.</b> <span>Sign in with the same Mi account and press <i>Unlock</i>. This erases the tablet.</span></li>
 <li><b>Check the result here.</b> <span>Return to Fastboot mode and click <i>Check status</i> below. Then continue on the <a href="index.html#install">Install</a> page.</span></li>
 </ol>
+</div>
 <div class="tool" data-product="clover" data-unlock="no">
-<h3>Check status</h3>
-<div class="row"><button class="btn b-check">Check status</button></div>
-<div class="log" aria-live="polite">Ready. Put the tablet in Fastboot mode (Power + Volume Down) and connect it with a USB cable. This only reads information, it does not change anything.</div>
+<h3 data-i18n="unlock.tool.h3.status">Check status</h3>
+<div class="row"><button class="btn b-check" data-i18n="unlock.tool.check">Check status</button></div>
+<div class="log" aria-live="polite" data-i18n="unlock.tool.logready.clover">Ready. Put the tablet in Fastboot mode (Power + Volume Down) and connect it with a USB cable. This only reads information, it does not change anything.</div>
 </div>
 </section>
 
-<div class="cta">
+<div class="cta" data-i18n="unlock.cta">
 <h2>Already unlocked?</h2>
 <p>Then you are ready to install a ROM.</p>
 <a class="btn" href="index.html#install" style="text-decoration:none;display:inline-block">Open the installer</a>

@@ -2,6 +2,8 @@
 
 **Install a custom Android ROM from your browser.** Pick your phone, pick a ROM, follow the steps. No command line needed and, usually, no extra software. Everything runs in the page: the files you choose never leave your computer.
 
+**Available in English and Bulgarian** — switch any time from the header menu (BG/EN button). First-time visitors are also asked once, in a small popup, which language they want before anything else loads.
+
 > ⚠️ Flashing erases your phone and can go wrong. This is a young project, use it at your own risk and read the guides first.
 
 **Live site:** https://bobaka10.github.io/openflash/ (Chrome or Edge on a computer)
@@ -30,6 +32,9 @@ Tested from Chrome on Windows. Chrome or Edge on a computer is required (WebUSB)
 | Bootloader unlock from the browser on the Pixel 6a | 🧪 Not tested. Same command as the Pixel 4, but the author's phone was already unlocked |
 | Status check on the Mi Pad 4 unlock section | 🧪 Read-only, but not verified that the tablet reports its lock state |
 | Light and dark theme | ✅ Follows the device by default, switch with the button in the header |
+| English and Bulgarian, switchable from the header menu | ✅ Covers the site chrome, guides, Learn glossary and the installer wizard. ROM/device-specific text (names, descriptions, per-ROM steps) stays English-only, since each is uniquely authored |
+| First-visit popup asking your experience level (beginner/intermediate/advanced), with a matching tutorial and a skip option | ✅ Shown once, reopen any time with the 🎓 button in the header |
+| First-visit language-choice popup, shown before the experience-level popup | ✅ So visitors who don't expect a Bulgarian site (e.g. a judging committee) notice it right away |
 
 ## What it does
 0. Helps you unlock the bootloader first: step-by-step per device on [`unlock.html`](unlock.html), with a status check and a one-click unlock for the Pixels. Xiaomi tablets need Xiaomi's own Mi Unlock tool, so that part is explained but not automated.
@@ -89,6 +94,8 @@ Open `http://localhost:8000` in Chrome. For a public copy, any static host with 
 | --- | --- |
 | `index.html`, `learn.html`, `unlock.html`, `style.css` | The site and the guides |
 | `theme.js` | Light and dark theme switch. Follows the device until you pick one |
+| `i18n.js` | English/Bulgarian switch for the static pages (header menu + `data-i18n` attributes) |
+| `onboarding.js` | First-visit popups: language choice, then experience level with a matching tutorial |
 | `unlock.js` | The unlock page: device tabs, status check and the unlock command |
 | `app.js` | Device list, installer steps and screens |
 | `flash.js` | Fastboot flashing and unlocking on top of fastboot.js |
@@ -100,14 +107,14 @@ Open `http://localhost:8000` in Chrome. For a public copy, any static host with 
 - Test the browser unlock on a locked Pixel 6a, then update the tables above.
 - More phones and ROMs, each only after a real end-to-end test.
 - One JSON file per device with automatic validation.
-- Translations of the Learn page and the guides.
 - Automated tests with simulated USB devices.
+- More languages beyond English and Bulgarian.
 
 ## Add a phone or a ROM
 See [`CONTRIBUTING.md`](CONTRIBUTING.md). The one rule: only add or mark something as working after you installed it end to end on a real device.
 
 ## Privacy
-There is no server and no analytics. Your files are read in your browser only. The only outside request is Google Fonts for the typefaces. The page stores one thing in your browser: your light or dark theme choice.
+There is no server and no analytics. Your files are read in your browser only. The only outside request is Google Fonts for the typefaces. The page stores a few small choices in your browser (nothing else): your light/dark theme, your chosen language, your experience level, and whether you've already seen the two first-visit popups.
 
 ## License and credit
 OpenFlash is released under the [MIT License](LICENSE). You are free to use, copy and modify it, but you must **keep the copyright notice and the license text** in copies and substantial parts of it. If you build on OpenFlash, a link back to this project is appreciated.
