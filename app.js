@@ -105,10 +105,10 @@ const DEVICES = [
    manualRecovery:"IMPORTANT: do NOT start Android now. If Android boots, the original recovery can replace the one you just flashed, and you would have to flash it again.\nOpen the recovery by hand:\n  1. Unplug the cable.\n  2. Hold Power + Volume Up on the tablet and keep holding them. The tablet restarts.\n  3. When the Mi logo appears, release Power but keep holding Volume Up until the recovery menu shows.\nStill Android or back at fastboot? Switch the tablet off, enter the bootloader with Power + Volume Down and flash the recovery again.",
    sideloadNote:"Lineage recovery cannot decrypt data, so sideload is the way to install this ROM and its updates. Warnings about 'metadata' during the first install can be ignored."},
   steps:["Verify the files (recovery-clover-A16.img and the ROM zip)","Tablet in Fastboot mode (Power + Volume Down), connect via WebUSB","Flash the recovery","Hold Power + Volume Up to open the recovery (do not boot Android first)","On the tablet: Factory reset -> Format data / factory reset (needed if MIUI or LineageOS 19.1 was installed before; back up the SD card first)","On the tablet: Apply update -> Apply from ADB, then sideload the ROM zip from this page","(Optional) Google apps: this page sideloads one zip only. For MindTheGapps 16.0.0-arm64, run Apply from ADB again with your own adb, before the first boot","Reboot into LineageOS"]}]},
-  {id:"fleur", brand:"Xiaomi", name:"Redmi Note 11S / POCO M4 Pro", note:"fleur · Project Infinity X work, tested. Bootloader must be unlocked", unlock:"Needs a Mi account, unlock permission and a waiting period (often several days) to unlock. Wipes data.", roms:[
- {id:"projectinfinityx", name:"Project Infinity X v4.2 (Android 17)", src:"xdaforums.com", tag:"Unofficial, tested", kind:"ok",
+{id:"fleur", brand:"Xiaomi", name:"Redmi Note 11S / POCO M4 Pro", note:"fleur · Project Infinity X work, tested. Bootloader must be unlocked", unlock:"Needs a Mi account, unlock permission and a waiting period (often several days) to unlock. Wipes data.", roms:[
+ {id:"projectinfinityx", name:"Project Infinity X v4.3 (Android 17)", src:"xdaforums.com", tag:"Unofficial, tested", kind:"ok",
   desc:"Unofficial Project Infinity X build for the Redmi Note 11S / POCO M4 Pro. Its own recovery is installed from boot image, then you sideload the ROM.",
-  url:"https://xdaforums.com/t/rom-17-project-infinity-x-4-2-gapps-unofficial-fleur-miel.4804184/",
+  url:"https://xdaforums.com/t/rom-17-project-infinity-x-4-3-gapps-unofficial-fleur-miel.4804184/",
   prereq:"My phone's bootloader is already unlocked, have latest firmware installed, and I understand this ROM only works with its own recovery (TWRP and OrangeFox will result with a bootloop).",
   files:[
    {role:"boot", label:"boot.img", ext:".img", minMB:64, sha256:"", hint:"boot.img for fleur from the ROM's download page. The recovery is inside it."},
@@ -123,7 +123,17 @@ const DEVICES = [
    {role:"boot", label:"boot.img", ext:".img", minMB:64, sha256:"", hint:"boot.img for fleur from the ROM's download page. The recovery is inside it."},
    {role:"rom", label:"ROM Zip", ext:".zip", minMB:1500, codename:true, sha256:"", hint:"The main package, named like axion-NOESIS-...-UNOFFICIAL-...-fleur.zip."}],
   plan:{recoveryName:"AxionAOSP Recovery", product:"fleur", flash:[{role:"boot", partition:"boot"}]},
-  steps:["Verify the boot.img and ROM zip","Phone in Bootloader mode (Power + Vol Down), connect via WebUSB","Flash boot.img","Reboot to recovery (the page does it, or pick 'Recovery mode' with the volume keys)","On phone: Factory reset -> Format data / factory reset","On phone: Apply update -> Apply from ADB, then sideload the ROM zip from this page","Reboot into AxionAOSP"]}]}
+  steps:["Verify the boot.img and ROM zip","Phone in Bootloader mode (Power + Vol Down), connect via WebUSB","Flash boot.img","Reboot to recovery (the page does it, or pick 'Recovery mode' with the volume keys)","On phone: Factory reset -> Format data / factory reset","On phone: Apply update -> Apply from ADB, then sideload the ROM zip from this page","Reboot into AxionAOSP"]}]},
+{id:"amethyst", brand:"Xiaomi", name:"Redmi Note 14 Pro+ 5G", note:"amethyst · Project Infinity X untested. Bootloader must be unlocked", unlock:"Needs a Mi account, unlock permission and a waiting period (often several days) to unlock. Wipes data.", roms:[
+ {id:"projectinfinityx", name:"Project Infinity X v4.3 (Android 17)", src:"xdaforums.com", tag:"Unofficial, untested", kind:"ok",
+  desc:"Unofficial Project Infinity X build for the Redmi Note 14 Pro+ 5G. Its own recovery is installed from recovery image, then you sideload the ROM.",
+  url:"https://xdaforums.com/t/rom-unofficial-17-gapps-project-infinity-x-v4-3-amethyst.4810437/",
+  prereq:"My phone's bootloader is already unlocked and have latest firmware installed.",
+  files:[
+   {role:"recovery", label:"recovery.img", ext:".img", minMB:100, sha256:"", hint:"recovery.img for amethyst from the ROM's download page. The recovery is inside it."},
+   {role:"rom", label:"ROM Zip", ext:".zip", minMB:3000, codename:true, sha256:"", hint:"The main package, named like Project_Infinity-X-4.x-amethyst-...-UNOFFICIAL.zip."}],
+  plan:{recoveryName:"Project Infinity X recovery", product:"fleur", flash:[{role:"boot", partition:"boot"}]},
+steps:["Verify the recovery.img and ROM zip","Phone in Bootloader mode (Power + Vol Down), connect via WebUSB","Flash recovery.img","Reboot to recovery (the page does it, or hold power & volume + buttons)","On phone: Factory reset -> Format data / factory reset","On phone: Apply update -> Apply from ADB, then sideload the ROM zip from this page","Reboot into Project Infinity X"]}]}
 ];
 
 /* ---------- Incremental SHA-256 ---------- */
